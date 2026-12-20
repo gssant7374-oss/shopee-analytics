@@ -12,7 +12,7 @@
 <main class="container">
 <div class="heading"><div><h2>Dashboard de Erros de Etiqueta</h2><div class="date" id="period">Conectando à base compartilhada...</div></div><span class="pill" id="connection">● VERIFICANDO CONEXÃO</span></div>
 <section class="card"><div class="card-title">📁 Importar relatório CSV para a base compartilhada</div><div class="upload-area"><b>Carregue seu relatório de erros de etiqueta</b><p class="muted">CSV separado por vírgula ou ponto e vírgula. Colunas: DATA, ERRO DE ETIQUETA e OFENSORES.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div class="status" id="uploadStatus">Aguardando arquivo...</div></div><p class="muted">Os registros importados serão adicionados à planilha central e ficarão disponíveis aos demais dispositivos.</p><div class="actions"><button class="secondary" onclick="downloadTemplate()">⬇ Baixar modelo CSV</button><button class="secondary" onclick="clearCSVFile()">✖ Limpar arquivo CSV</button><button class="secondary" onclick="loadData()">↻ Atualizar dados</button></div></section>
-<div class="warning" style="margin-bottom:18px"><b>Configuração necessária:</b> antes de usar, publique o script do Google Sheets e cole a URL da implantação no arquivo <code>index.html</code>, na variável <code>API_URL</code>. O passo a passo está no arquivo LEIA-ME.</div>
+
 <section class="kpis"><div class="card"><div class="kpi-label">Total de ocorrências</div><div class="kpi-value" id="total">0</div><div class="kpi-note">Registros filtrados</div></div><div class="card"><div class="kpi-label">Ofensores identificados</div><div class="kpi-value" id="offenders">0</div><div class="kpi-note">Responsáveis distintos</div></div><div class="card"><div class="kpi-label">Principal ofensor</div><div class="kpi-value" style="font-size:19px" id="leader">-</div><div class="kpi-note" id="leaderCount">Sem dados</div></div><div class="card"><div class="kpi-label">Concentração do líder</div><div class="kpi-value" id="leaderPct">0%</div><div class="kpi-note">Participação no filtro atual</div></div></section>
 <section class="grid"><div class="card"><div class="card-title">📊 Ocorrências por ofensor</div><div class="chart-wrap"><canvas id="barChart"></canvas></div></div><div class="card"><div class="card-title">🍩 Distribuição percentual</div><div class="chart-wrap"><canvas id="pieChart"></canvas></div></div></section>
 <section class="card"><div class="card-title">🏆 Ranking de ofensores</div><div id="ranking">Nenhum registro carregado.</div></section>
@@ -21,7 +21,7 @@
 <div class="footer">SHOPEE-LSE-03• CONTROLE DE QUALIDADE</div></main>
 <script>
 // COLE A URL DO APP DA WEB DO GOOGLE APPS SCRIPT ENTRE AS ASPAS ABAIXO.
-const API_URL = "https://script.google.com/macros/s/AKfycbzE5LAye0JRFpZcj043SYOJfRrSaBWmioba6BsVSSS2qteEhIatO-x7wTWdMDG8uu0R/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbx1fHPRFv1JGlFR9NH_wUqKrCqIHrADOtbXTFB3qj7fAc4a-dwl7DLSplySHcPhtjZ_/exec";
 let data=[],barChart=null,pieChart=null;const colors=['#ee4d2d','#ff895f','#f7a65b','#e8bd54','#d98c79','#a86f65','#777'];
 function configured(){return API_URL.startsWith('https://script.google.com/macros/s/')}
 function normalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim().replace(/[^A-Z0-9]+/g,'')}
